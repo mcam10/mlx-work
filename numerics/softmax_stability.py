@@ -2,14 +2,21 @@ import mlx.core as mx
 import math
 
 
+# ==========================================
+# 00–10m: Test First (Naive Softmax)
+# ==========================================
+def naive_softmax(x):
+    exp_x = mx.exp(x)
+    return exp_x / mx.sum(exp_x,keepdims=True)
+
+# ==========================================
+# 10–45m: Implement Safe Softmax (Max-Subtraction)
+# ==========================================
+
 def malik_softmax(x, axis=-1):
     max_x = mx.max(x, axis=axis, keepdims=True)
     e_x = mx.exp( x - max_x)
     return e_x / mx.sum(e_x, axis=axis, keepdims=True)
-
-def naive_softmax(x):
-    exp_x = mx.exp(x)
-    return exp_x / mx.sum(exp_x,keepdims=True)
 
 row_1 = mx.full((4,), 5) 
 row_2 = mx.full((4,), 9)
@@ -18,7 +25,6 @@ arr = mx.stack([row_1, row_2])
 #arr = mx.stack([row_1, row_2])
 print(naive_softmax(arr))
 print(malik_softmax(arr))
-
 
 for dtype in [mx.float32, mx.float16]:
     x_large = mx.array([1000.0, 1001.0], dtype=dtype)
@@ -31,4 +37,9 @@ for dtype in [mx.float32, mx.float16]:
     print(f"safe: {safe_out.tolist()}")
     print(f"malik's: {malik_out.tolist()}")
     print(f"naive: {naive_out.tolist()}")
+
+# ==========================================
+# 45–60m: Profile Latency & Unified Memory
+# ==========================================
+# Typical attention logit tensor shape: (B, H, L, L)
 
