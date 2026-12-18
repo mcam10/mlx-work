@@ -25,6 +25,7 @@ Numbers in this repo are from this machine only. They are not general claims.
 | Path | What it does |
 | --- | --- |
 | `numerics/softmax_stability.py` | Checks a hand-written softmax (subtract the max, then `exp`, then normalize) against `mx.softmax` on large inputs in float32 and float16. |
+| `notes/` | The written chain: SDPA, attention mechanisms, bottlenecks, KV cache, MQA and GQA. Start at `notes/README.md`. |
 
 More experiments will move here from my scratch folders. See the plan below.
 
