@@ -43,3 +43,11 @@ for dtype in [mx.float32, mx.float16]:
 # ==========================================
 # Typical attention logit tensor shape: (B, H, L, L)
 
+
+for dtype,boundary in [(mx.float16, [11.0, 12.0]), (mx.float32, [88.0, 89.0])]:
+    print(f" --- {dtype} ---")
+    print("Boundary:", naive_softmax(mx.array(boundary, dtype=dtype)))
+    print("100, 101]:", naive_softmax(mx.array([100.0, 101.0], dtype=dtype)))
+    print("Real softmax")
+    print("Boundary:", safe_softmax(mx.array(boundary, dtype=dtype)))
+    print("100, 101]:", safe_softmax(mx.array([100.0, 101.0], dtype=dtype)))
